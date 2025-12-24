@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="交易警示程序：把规则写在屏幕上，随时提醒自己按系统交易。" />
+  <title>交易警示 · 不靠运气</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="safe-top"></div>
+
+  <header class="app-header">
+    <div class="title-row">
+      <div>
+        <h1>交易警示</h1>
+        <div class="subtitle">把规则放在眼前：不追高、不赌反弹、先想退出。</div>
+      </div>
+      <div class="header-actions">
+        <button id="btnInstall" class="btn ghost" hidden>安装到手机</button>
+        <button id="btnWake" class="btn">保持常亮：关</button>
+      </div>
+    </div>
+
+    <div class="sticky-principle">
+      <div class="pill">系统总纲</div>
+      <div class="principle">只做「有人护盘、正在变好、你能体面走人」的股票</div>
+      <a class="link" href="#check">去下单前检查表 →</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-hd">
+        <h2>一键提醒（开屏必看）</h2>
+        <div class="badges">
+          <span class="badge danger">-8% 必须处理</span>
+          <span class="badge danger">-10% 必须清仓</span>
+          <span class="badge good">+8% 卖 1/3</span>
+          <span class="badge warn">单票 ≤ 30%</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mini-title">禁止买点</div>
+          <ul class="list">
+            <li>连涨后的追高</li>
+            <li>跌了很多「感觉该涨了」</li>
+            <li>公告当天冲动下单</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <div class="mini-title">允许买法（只选其一）</div>
+          <ul class="list">
+            <li><b>回调买</b>：回踩 5/10 日线或平台，缩量</li>
+            <li><b>突破买</b>：放量突破前高/平台（仅大盘好用）</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2>模块 1：选股过滤（买之前先砍掉 80% 的坑）</h2>
+      </div>
+
+      <div class="rules">
+        <div class="rule">
+          <div class="rule-h">① 资金条件（必须看）</div>
+          <div class="rule-b">
+            <ul class="list">
+              <li>最近 5 个交易日：主力资金累计净流入</li>
+              <li>或：下跌缩量、上涨放量</li>
+              <li class="danger">看不到资金 → 直接拉黑</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-h">② 走势条件（安全感）</div>
+          <div class="rule-b">
+            <ul class="list">
+              <li>最近 20 个交易日：没有连续大阴</li>
+              <li>没有破位后一路不回头</li>
+              <li><i>一句话：</i>跌了，能不能很快回来？回不来 = 不买</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rule">
+          <div class="rule-h">③ 预期条件（不是讲故事）</div>
+          <div class="rule-b">
+            <ul class="list">
+              <li>行业在回暖 / 业绩在改善 / 有明确拐点迹象（任意一条即可）</li>
+              <li><i>注意：</i>不是“已经很好”，而是“比之前好”</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2>模块 2：买入规则（只在对你有利的时刻下单）</h2>
+      </div>
+
+      <details class="accordion" open>
+        <summary>买法 A：回调买（推荐）</summary>
+        <div class="acc-body">
+          <ul class="list">
+            <li>股价回踩：5 日 / 10 日均线 或 前期平台</li>
+            <li>成交量明显缩小（缩量回调）</li>
+            <li>回调不慌，才是好买点</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>买法 B：突破买（少用）</summary>
+        <div class="acc-body">
+          <ul class="list">
+            <li>放量突破前高 / 平台</li>
+            <li>不是假阳线</li>
+            <li>仅在大盘环境好时使用</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2>模块 3：仓位规则（决定你能不能活下来）</h2>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <ul class="list">
+            <li><b>单只股票 ≤ 30%</b></li>
+            <li><b>第一次买入 ≤ 15%</b></li>
+            <li><b>永远留子弹</b></li>
+          </ul>
+
+          <div class="note warn">
+            这套系统的核心不是“每次都赚”，而是“错了也不致命”。
+          </div>
+        </div>
+
+        <div class="tool">
+          <div class="tool-title">仓位计算器</div>
+          <div class="row">
+            <label>账户总资金</label>
+            <input id="inpCapital" inputmode="decimal" placeholder="例如 100000" />
+          </div>
+          <div class="result" id="posResult">输入资金后显示：单票上限 / 首次买入上限</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2>模块 4：止损 & 卖出（最重要）</h2>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="mini-card">
+            <div class="mini-title">止损规则（写死）</div>
+            <ul class="list">
+              <li><b>-8%</b> 必须处理（减仓/止损/计划外风险退出）</li>
+              <li><b>-10%</b> 必须清仓</li>
+              <li class="danger">不许因为：成本 / 公告 / 感觉</li>
+            </ul>
+          </div>
+
+          <div class="mini-card">
+            <div class="mini-title">卖出规则（赚钱时）</div>
+            <ul class="list">
+              <li><b>盈利 +8%</b>：卖出 1/3 锁利润</li>
+              <li><b>放量滞涨</b> 或 <b>跌破 5 日线</b>：防回撤</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tool">
+          <div class="tool-title">止损/止盈价位计算器</div>
+          <div class="row">
+            <label>买入价</label>
+            <input id="inpBuy" inputmode="decimal" placeholder="例如 10.50" />
+          </div>
+          <div class="result" id="slResult">输入买入价后显示：-8% / -10% / +8% 对应价格</div>
+
+          <div class="row">
+            <label>当前价（可选）</label>
+            <input id="inpNow" inputmode="decimal" placeholder="例如 9.60" />
+          </div>
+          <div class="result" id="pnlResult">将自动提示：是否触发 -8% / -10% / +8%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="check">
+      <div class="card-hd">
+        <h2>下单前检查表（照着念）</h2>
+        <button id="btnReset" class="btn ghost small">清空</button>
+      </div>
+
+      <div class="checklist">
+        <div class="q">
+          <div class="q-title">1️⃣ 钱是在流入还是流出？</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q1" value="in"> 流入</label>
+            <label><input type="radio" name="q1" value="out"> 流出</label>
+            <label><input type="radio" name="q1" value="no"> 看不到</label>
+            <label><input type="radio" name="q1" value="u"> 不确定</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">2️⃣ 跌了，有没有人接？</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q2" value="y"> 有</label>
+            <label><input type="radio" name="q2" value="n"> 没有</label>
+            <label><input type="radio" name="q2" value="u"> 不确定</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">3️⃣ 行业是不是在向上？</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q3" value="y"> 是</label>
+            <label><input type="radio" name="q3" value="n"> 否</label>
+            <label><input type="radio" name="q3" value="u"> 不确定</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">4️⃣ 我准备亏多少走？（必须写）</div>
+          <div class="q-opts">
+            <div class="inline">
+              <input id="inpRisk" inputmode="decimal" placeholder="例如 8 或 10" />
+              <span class="unit">%</span>
+            </div>
+            <div class="hint">建议写 8 或 10（对应系统止损）。空着 = 不下单。</div>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">5️⃣ 这只股我敢不敢拿 1 个月？</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q5" value="y"> 敢</label>
+            <label><input type="radio" name="q5" value="n"> 不敢</label>
+            <label><input type="radio" name="q5" value="u"> 不确定</label>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q-title">6️⃣ 如果明天跌 5%，我慌不慌？</div>
+          <div class="q-opts">
+            <label><input type="radio" name="q6" value="n"> 不慌</label>
+            <label><input type="radio" name="q6" value="y"> 会慌</label>
+            <label><input type="radio" name="q6" value="u"> 不确定</label>
+          </div>
+        </div>
+
+        <div class="decision" id="decision">
+          <div class="decision-title">结论：</div>
+          <div class="decision-body">先把选项填完。规则：有 2 个“不确定”就不买。</div>
+        </div>
+
+        <div class="note danger" id="hardStop" hidden>
+          触发“硬性否决”：看不到资金 / 资金流出 / 没有承接 / 不敢拿 1 个月 / 明天跌 5% 会慌 / 风险没写 —— 都属于“别下单”。
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-hd">
+        <h2>结案提示（复盘用）</h2>
+      </div>
+      <div class="note good">
+        系统不是让你每次赚钱，而是让你“错了也不会死”。你做对的往往是：仓位轻、能复盘、愿意止损。
+      </div>
+      <div class="note muted">
+        <b>免责声明：</b>本程序仅用于规则提醒与自我约束，不构成任何投资建议或收益承诺。交易有风险，请自行承担。
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-row">
+        <button id="btnPanic" class="btn danger">🚨 我现在很冲动（点我）</button>
+        <a class="btn ghost" href="#top" id="top">回到顶部</a>
+      </div>
+      <div class="small muted">
+        提示：把它“添加到主屏幕”，放第一页；需要时打开就能看到全部规则。
+      </div>
+    </footer>
+  </main>
+
+  <div class="safe-bottom"></div>
+
+  <div id="panicModal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-title">先停 30 秒</div>
+      <div class="modal-body">
+        <div class="countdown" id="countdown">30</div>
+        <div class="modal-text">
+          现在不要下单。做三件事：
+          <ol class="list">
+            <li>去「下单前检查表」把 6 个问题填完</li>
+            <li>写清楚：我错了在哪里走（-8% / -10%）</li>
+            <li>第一次买入 ≤ 15%，单票 ≤ 30%</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnClosePanic" class="btn">我冷静了</button>
+        <a class="btn ghost" href="#check" id="btnGoCheck">去检查表</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
